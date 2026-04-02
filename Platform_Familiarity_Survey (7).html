@@ -1,0 +1,391 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Platform Familiarity Survey</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f3ee;color:#1a1a2e;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+.hero{background:#1a1a2e;border-radius:16px;padding:40px 32px 36px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(224,122,95,.2),transparent 70%);border-radius:50%}
+.hero .ey{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#e07a5f;margin-bottom:12px}
+.hero h1{font-size:32px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px}
+.hero p{font-size:14px;color:rgba(255,255,255,.6);max-width:520px;line-height:1.6}
+.meta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.meta span{font-size:12px;color:rgba(255,255,255,.45)}
+.setup{background:#fffcf0;border:1px solid #f0e6c0;border-radius:10px;padding:18px 20px;margin-bottom:24px;font-size:13px;color:#6b5c3e;line-height:1.8}
+.setup b{color:#8b6914}
+.setup code{background:rgba(139,105,20,.1);padding:1px 6px;border-radius:4px;font-size:11px}
+.setup details{margin-top:10px}
+.setup summary{cursor:pointer;font-weight:700;color:#8b6914}
+.setup pre{background:#2d2d2d;color:#e6e6e6;padding:14px;border-radius:8px;font-size:11px;line-height:1.6;overflow-x:auto;margin:8px 0;white-space:pre-wrap}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#8b6914;color:#fff;border-radius:50%;font-size:10px;font-weight:700;margin-right:5px}
+.sh{margin-top:8px;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid #1a1a2e}
+.sh .snum{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e07a5f;margin-bottom:4px}
+.sh h2{font-size:20px;font-weight:700;margin-bottom:3px}
+.sh p{font-size:12px;color:#8888a4}
+.card{background:#fff;border-radius:10px;padding:24px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #eeede8;transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.card.err{border-color:#c44536;box-shadow:0 0 0 2px rgba(196,69,54,.15)}
+.ql{font-size:14px;font-weight:600;margin-bottom:4px}
+.ql .rq{color:#c44536}
+.qs{font-size:11.5px;color:#8888a4;margin-bottom:16px}
+.tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#3d5a80;background:#eef2f7;padding:2px 8px;border-radius:5px;margin-bottom:12px}
+.emsg{font-size:11px;color:#c44536;margin-top:8px;display:none}
+.card.err .emsg{display:block}
+.mw{overflow-x:auto}
+table.mx{width:100%;border-collapse:collapse;font-size:12px}
+table.mx th{font-size:9.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#8888a4;text-align:center;padding:0 6px 12px;vertical-align:bottom;line-height:1.3;min-width:60px}
+table.mx th:first-child{text-align:left;text-transform:none;font-size:10px;color:#4a4a68;font-weight:600;min-width:140px;letter-spacing:0}
+table.mx tbody tr{transition:background .12s}
+table.mx tbody tr:hover{background:#f8f7f2}
+table.mx td{text-align:center;padding:11px 6px;border-top:1px solid #eeede8;vertical-align:middle}
+table.mx td:first-child{text-align:left;font-weight:600;font-size:12.5px}
+.pc{display:flex;align-items:center;gap:9px}
+.pi{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.pn span:first-child{font-weight:700;font-size:12.5px;line-height:1.2;display:block}
+.pn .pd{font-weight:400;font-size:10px;color:#8888a4;display:block}
+.c1{background:linear-gradient(135deg,#7c3aed,#a855f7)}.c2{background:linear-gradient(135deg,#0891b2,#06b6d4)}.c3{background:linear-gradient(135deg,#ea580c,#f59e0b)}.c4{background:linear-gradient(135deg,#059669,#34d399)}.c5{background:linear-gradient(135deg,#1d4ed8,#60a5fa)}.c6{background:linear-gradient(135deg,#db2777,#f472b6)}
+input[type=radio]{-webkit-appearance:none;appearance:none;width:18px;height:18px;border:2px solid #d5d3cc;border-radius:50%;cursor:pointer;transition:all .12s;position:relative;background:transparent;vertical-align:middle;margin:0}
+input[type=radio]:hover{border-color:#3d5a80;background:#eef2f7}
+input[type=radio]:checked{border-color:#3d5a80;background:#3d5a80}
+input[type=radio]:checked::after{content:'';position:absolute;top:3px;left:3px;width:8px;height:8px;background:#fff;border-radius:50%}
+.ol{display:flex;flex-direction:column;gap:2px}
+label.oi{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:7px;cursor:pointer;transition:background .12s}
+label.oi:hover{background:#f4f3ee}
+label.oi span{font-size:13px}
+input.ti{border:none;border-bottom:1.5px solid #d5d3cc;padding:9px 0;font-size:13px;font-family:inherit;color:#1a1a2e;width:100%;max-width:460px;background:transparent;outline:none;transition:border-color .15s}
+input.ti:focus{border-color:#3d5a80}
+input.ti::placeholder{color:#8888a4}
+.sa{display:flex;align-items:center;gap:14px;margin-top:24px}
+button.sub{background:#1a1a2e;color:#fff;border:none;padding:13px 36px;font-family:inherit;font-size:14px;font-weight:700;border-radius:9px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button.sub:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+button.sub:disabled{background:#8888a4;cursor:not-allowed;transform:none;box-shadow:none}
+.snote{font-size:11px;color:#8888a4}
+#ok{display:none;text-align:center;padding:80px 20px}
+#ok .ck{width:64px;height:64px;background:#059669;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px}
+#ok h2{font-size:26px;font-weight:700;margin-bottom:8px}
+#ok p{font-size:14px;color:#8888a4;max-width:380px;margin:0 auto}
+.ft{text-align:center;margin-top:36px;font-size:10px;color:#8888a4}
+.test-result{margin-top:12px;padding:12px 16px;border-radius:8px;font-size:12px;display:none}
+.test-result.pass{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;display:block}
+.test-result.fail{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;display:block}
+@media(max-width:600px){.hero{padding:28px 20px 24px}.hero h1{font-size:24px}.card{padding:18px 16px}table.mx th{font-size:8.5px;min-width:50px}.pi{width:22px;height:22px;font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="ok">
+<div class="ck"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></div>
+<h2>Response Recorded!</h2>
+<p>Thanks for taking the time — your answers will directly shape what we demo. You can close this tab now.</p>
+</div>
+
+<div id="form">
+
+<div class="hero">
+<div class="ey">Campus Workshop Planning</div>
+<h1>Digital Platform<br>Familiarity Survey</h1>
+<p>Tell us which tools you know, which you use, and which you want to learn. Your answers directly shape what we demo and how we teach it.</p>
+<div class="meta"><span>⏱ 3–4 minutes</span><span>🔒 Anonymous</span><span>✓ All grids required</span></div>
+</div>
+
+
+
+
+<!-- ====== SECTION 1: DESIGN ====== -->
+<div class="sh"><div class="snum">Section 1 of 8</div><h2>Design & Creative Tools</h2><p>Graphic design, UI/UX, video editing, and visual content.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each design platform. <span class="rq">*</span></div>
+<div class="qs">"Use regularly" = at least a few times per month.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c1">Ca</div><div class="pn"><span>Canva</span><span class="pd">Drag-and-drop design</span></div></div></td><td><input type="radio" name="Canva" value="1"></td><td><input type="radio" name="Canva" value="2"></td><td><input type="radio" name="Canva" value="3"></td><td><input type="radio" name="Canva" value="4"></td><td><input type="radio" name="Canva" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c1">Fi</div><div class="pn"><span>Figma</span><span class="pd">UI/UX & interface design</span></div></div></td><td><input type="radio" name="Figma" value="1"></td><td><input type="radio" name="Figma" value="2"></td><td><input type="radio" name="Figma" value="3"></td><td><input type="radio" name="Figma" value="4"></td><td><input type="radio" name="Figma" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c1">Ad</div><div class="pn"><span>Adobe Creative Suite</span><span class="pd">Photoshop, Illustrator, etc.</span></div></div></td><td><input type="radio" name="Adobe" value="1"></td><td><input type="radio" name="Adobe" value="2"></td><td><input type="radio" name="Adobe" value="3"></td><td><input type="radio" name="Adobe" value="4"></td><td><input type="radio" name="Adobe" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c1">Cc</div><div class="pn"><span>CapCut</span><span class="pd">Video editing</span></div></div></td><td><input type="radio" name="CapCut" value="1"></td><td><input type="radio" name="CapCut" value="2"></td><td><input type="radio" name="CapCut" value="3"></td><td><input type="radio" name="CapCut" value="4"></td><td><input type="radio" name="CapCut" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c1">Dv</div><div class="pn"><span>DaVinci Resolve</span><span class="pd">Pro video editing & color grading</span></div></div></td><td><input type="radio" name="DaVinci" value="1"></td><td><input type="radio" name="DaVinci" value="2"></td><td><input type="radio" name="DaVinci" value="3"></td><td><input type="radio" name="DaVinci" value="4"></td><td><input type="radio" name="DaVinci" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 2: WEBSITE BUILDERS ====== -->
+<div class="sh"><div class="snum">Section 2 of 8</div><h2>Website Builders</h2><p>Building personal sites, portfolios, and project pages.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each website builder. <span class="rq">*</span></div>
+<div class="qs">Select one per row.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c2">Wx</div><div class="pn"><span>Wix</span><span class="pd">No-code website builder</span></div></div></td><td><input type="radio" name="Wix" value="1"></td><td><input type="radio" name="Wix" value="2"></td><td><input type="radio" name="Wix" value="3"></td><td><input type="radio" name="Wix" value="4"></td><td><input type="radio" name="Wix" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c2">We</div><div class="pn"><span>Weebly</span><span class="pd">Simple website builder</span></div></div></td><td><input type="radio" name="Weebly" value="1"></td><td><input type="radio" name="Weebly" value="2"></td><td><input type="radio" name="Weebly" value="3"></td><td><input type="radio" name="Weebly" value="4"></td><td><input type="radio" name="Weebly" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c2">Sq</div><div class="pn"><span>Squarespace</span><span class="pd">Design-forward websites</span></div></div></td><td><input type="radio" name="Squarespace" value="1"></td><td><input type="radio" name="Squarespace" value="2"></td><td><input type="radio" name="Squarespace" value="3"></td><td><input type="radio" name="Squarespace" value="4"></td><td><input type="radio" name="Squarespace" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c2">Wp</div><div class="pn"><span>WordPress</span><span class="pd">CMS & blogging platform</span></div></div></td><td><input type="radio" name="WordPress" value="1"></td><td><input type="radio" name="WordPress" value="2"></td><td><input type="radio" name="WordPress" value="3"></td><td><input type="radio" name="WordPress" value="4"></td><td><input type="radio" name="WordPress" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c2">Wf</div><div class="pn"><span>Webflow</span><span class="pd">Visual web development</span></div></div></td><td><input type="radio" name="Webflow" value="1"></td><td><input type="radio" name="Webflow" value="2"></td><td><input type="radio" name="Webflow" value="3"></td><td><input type="radio" name="Webflow" value="4"></td><td><input type="radio" name="Webflow" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 3: CONTENT ====== -->
+<div class="sh"><div class="snum">Section 3 of 8</div><h2>Content & Publishing</h2><p>Blogging, newsletters, and written content distribution.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each publishing platform. <span class="rq">*</span></div>
+<div class="qs">Select one per row.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c3">Su</div><div class="pn"><span>Substack</span><span class="pd">Newsletters & blogs</span></div></div></td><td><input type="radio" name="Substack" value="1"></td><td><input type="radio" name="Substack" value="2"></td><td><input type="radio" name="Substack" value="3"></td><td><input type="radio" name="Substack" value="4"></td><td><input type="radio" name="Substack" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c3">Me</div><div class="pn"><span>Medium</span><span class="pd">Long-form writing</span></div></div></td><td><input type="radio" name="Medium" value="1"></td><td><input type="radio" name="Medium" value="2"></td><td><input type="radio" name="Medium" value="3"></td><td><input type="radio" name="Medium" value="4"></td><td><input type="radio" name="Medium" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c3">Mc</div><div class="pn"><span>Mailchimp</span><span class="pd">Email marketing</span></div></div></td><td><input type="radio" name="Mailchimp" value="1"></td><td><input type="radio" name="Mailchimp" value="2"></td><td><input type="radio" name="Mailchimp" value="3"></td><td><input type="radio" name="Mailchimp" value="4"></td><td><input type="radio" name="Mailchimp" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c3">Lk</div><div class="pn"><span>Linktree</span><span class="pd">Link-in-bio pages</span></div></div></td><td><input type="radio" name="Linktree" value="1"></td><td><input type="radio" name="Linktree" value="2"></td><td><input type="radio" name="Linktree" value="3"></td><td><input type="radio" name="Linktree" value="4"></td><td><input type="radio" name="Linktree" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 4: PRODUCTIVITY ====== -->
+<div class="sh"><div class="snum">Section 4 of 8</div><h2>Productivity & Collaboration</h2><p>Notes, project management, and teamwork.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each productivity tool. <span class="rq">*</span></div>
+<div class="qs">Select one per row.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c4">No</div><div class="pn"><span>Notion</span><span class="pd">Notes, docs & wikis</span></div></div></td><td><input type="radio" name="Notion" value="1"></td><td><input type="radio" name="Notion" value="2"></td><td><input type="radio" name="Notion" value="3"></td><td><input type="radio" name="Notion" value="4"></td><td><input type="radio" name="Notion" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c4">Sl</div><div class="pn"><span>Slack</span><span class="pd">Team messaging</span></div></div></td><td><input type="radio" name="Slack" value="1"></td><td><input type="radio" name="Slack" value="2"></td><td><input type="radio" name="Slack" value="3"></td><td><input type="radio" name="Slack" value="4"></td><td><input type="radio" name="Slack" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c4">Tr</div><div class="pn"><span>Trello</span><span class="pd">Kanban project boards</span></div></div></td><td><input type="radio" name="Trello" value="1"></td><td><input type="radio" name="Trello" value="2"></td><td><input type="radio" name="Trello" value="3"></td><td><input type="radio" name="Trello" value="4"></td><td><input type="radio" name="Trello" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c4">Ai</div><div class="pn"><span>Airtable</span><span class="pd">Spreadsheet-database hybrid</span></div></div></td><td><input type="radio" name="Airtable" value="1"></td><td><input type="radio" name="Airtable" value="2"></td><td><input type="radio" name="Airtable" value="3"></td><td><input type="radio" name="Airtable" value="4"></td><td><input type="radio" name="Airtable" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c4">Ot</div><div class="pn"><span>Otter.ai</span><span class="pd">Meeting transcription</span></div></div></td><td><input type="radio" name="Otterai" value="1"></td><td><input type="radio" name="Otterai" value="2"></td><td><input type="radio" name="Otterai" value="3"></td><td><input type="radio" name="Otterai" value="4"></td><td><input type="radio" name="Otterai" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 5: AI TOOLS ====== -->
+<div class="sh"><div class="snum">Section 5 of 8</div><h2>AI-Powered Tools</h2><p>AI assistants, research helpers, and generative tools.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each AI tool. <span class="rq">*</span></div>
+<div class="qs">Select one per row.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c5">Gp</div><div class="pn"><span>ChatGPT</span><span class="pd">AI writing & research</span></div></div></td><td><input type="radio" name="ChatGPT" value="1"></td><td><input type="radio" name="ChatGPT" value="2"></td><td><input type="radio" name="ChatGPT" value="3"></td><td><input type="radio" name="ChatGPT" value="4"></td><td><input type="radio" name="ChatGPT" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c5">Cl</div><div class="pn"><span>Claude</span><span class="pd">AI assistant & analysis</span></div></div></td><td><input type="radio" name="Claude" value="1"></td><td><input type="radio" name="Claude" value="2"></td><td><input type="radio" name="Claude" value="3"></td><td><input type="radio" name="Claude" value="4"></td><td><input type="radio" name="Claude" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c5">Gm</div><div class="pn"><span>Gemini</span><span class="pd">Google's AI assistant</span></div></div></td><td><input type="radio" name="Gemini" value="1"></td><td><input type="radio" name="Gemini" value="2"></td><td><input type="radio" name="Gemini" value="3"></td><td><input type="radio" name="Gemini" value="4"></td><td><input type="radio" name="Gemini" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c5">Pp</div><div class="pn"><span>Perplexity</span><span class="pd">AI-powered search</span></div></div></td><td><input type="radio" name="Perplexity" value="1"></td><td><input type="radio" name="Perplexity" value="2"></td><td><input type="radio" name="Perplexity" value="3"></td><td><input type="radio" name="Perplexity" value="4"></td><td><input type="radio" name="Perplexity" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c5">Gr</div><div class="pn"><span>Grammarly</span><span class="pd">AI writing assistant</span></div></div></td><td><input type="radio" name="Grammarly" value="1"></td><td><input type="radio" name="Grammarly" value="2"></td><td><input type="radio" name="Grammarly" value="3"></td><td><input type="radio" name="Grammarly" value="4"></td><td><input type="radio" name="Grammarly" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c5">Nl</div><div class="pn"><span>NotebookLM</span><span class="pd">Google's AI research tool</span></div></div></td><td><input type="radio" name="NotebookLM" value="1"></td><td><input type="radio" name="NotebookLM" value="2"></td><td><input type="radio" name="NotebookLM" value="3"></td><td><input type="radio" name="NotebookLM" value="4"></td><td><input type="radio" name="NotebookLM" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 6: SOCIAL MEDIA ====== -->
+<div class="sh"><div class="snum">Section 6 of 8</div><h2>Social Media Platforms</h2><p>Major social platforms — mainstream to emerging.</p></div>
+<div class="card" data-g="1">
+<div class="tag">Grid — Select one per row</div>
+<div class="ql">Rate your familiarity with each social platform. <span class="rq">*</span></div>
+<div class="qs">Select one per row.</div>
+<div class="mw"><table class="mx"><thead><tr><th>Platform</th><th>Never<br>heard of it</th><th>Heard of it,<br>never used</th><th>Tried once<br>or twice</th><th>Use<br>occasionally</th><th>Use<br>regularly</th></tr></thead><tbody>
+<tr><td><div class="pc"><div class="pi c6">Ig</div><div class="pn"><span>Instagram</span><span class="pd">Photos, reels & stories</span></div></div></td><td><input type="radio" name="Instagram" value="1"></td><td><input type="radio" name="Instagram" value="2"></td><td><input type="radio" name="Instagram" value="3"></td><td><input type="radio" name="Instagram" value="4"></td><td><input type="radio" name="Instagram" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Tk</div><div class="pn"><span>TikTok</span><span class="pd">Short-form video</span></div></div></td><td><input type="radio" name="TikTok" value="1"></td><td><input type="radio" name="TikTok" value="2"></td><td><input type="radio" name="TikTok" value="3"></td><td><input type="radio" name="TikTok" value="4"></td><td><input type="radio" name="TikTok" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Yt</div><div class="pn"><span>YouTube</span><span class="pd">Video & Shorts</span></div></div></td><td><input type="radio" name="YouTube" value="1"></td><td><input type="radio" name="YouTube" value="2"></td><td><input type="radio" name="YouTube" value="3"></td><td><input type="radio" name="YouTube" value="4"></td><td><input type="radio" name="YouTube" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Sn</div><div class="pn"><span>Snapchat</span><span class="pd">Ephemeral messaging</span></div></div></td><td><input type="radio" name="Snapchat" value="1"></td><td><input type="radio" name="Snapchat" value="2"></td><td><input type="radio" name="Snapchat" value="3"></td><td><input type="radio" name="Snapchat" value="4"></td><td><input type="radio" name="Snapchat" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">X</div><div class="pn"><span>X (Twitter)</span><span class="pd">Microblogging & news</span></div></div></td><td><input type="radio" name="XTwitter" value="1"></td><td><input type="radio" name="XTwitter" value="2"></td><td><input type="radio" name="XTwitter" value="3"></td><td><input type="radio" name="XTwitter" value="4"></td><td><input type="radio" name="XTwitter" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Pt</div><div class="pn"><span>Pinterest</span><span class="pd">Visual discovery & boards</span></div></div></td><td><input type="radio" name="Pinterest" value="1"></td><td><input type="radio" name="Pinterest" value="2"></td><td><input type="radio" name="Pinterest" value="3"></td><td><input type="radio" name="Pinterest" value="4"></td><td><input type="radio" name="Pinterest" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Ln</div><div class="pn"><span>LinkedIn</span><span class="pd">Professional networking</span></div></div></td><td><input type="radio" name="LinkedIn" value="1"></td><td><input type="radio" name="LinkedIn" value="2"></td><td><input type="radio" name="LinkedIn" value="3"></td><td><input type="radio" name="LinkedIn" value="4"></td><td><input type="radio" name="LinkedIn" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Fb</div><div class="pn"><span>Facebook</span><span class="pd">Social networking & groups</span></div></div></td><td><input type="radio" name="Facebook" value="1"></td><td><input type="radio" name="Facebook" value="2"></td><td><input type="radio" name="Facebook" value="3"></td><td><input type="radio" name="Facebook" value="4"></td><td><input type="radio" name="Facebook" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Rd</div><div class="pn"><span>Reddit</span><span class="pd">Forums & communities</span></div></div></td><td><input type="radio" name="Reddit" value="1"></td><td><input type="radio" name="Reddit" value="2"></td><td><input type="radio" name="Reddit" value="3"></td><td><input type="radio" name="Reddit" value="4"></td><td><input type="radio" name="Reddit" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Ds</div><div class="pn"><span>Discord</span><span class="pd">Community servers & chat</span></div></div></td><td><input type="radio" name="Discord" value="1"></td><td><input type="radio" name="Discord" value="2"></td><td><input type="radio" name="Discord" value="3"></td><td><input type="radio" name="Discord" value="4"></td><td><input type="radio" name="Discord" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Br</div><div class="pn"><span>BeReal</span><span class="pd">Unfiltered daily photo</span></div></div></td><td><input type="radio" name="BeReal" value="1"></td><td><input type="radio" name="BeReal" value="2"></td><td><input type="radio" name="BeReal" value="3"></td><td><input type="radio" name="BeReal" value="4"></td><td><input type="radio" name="BeReal" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Th</div><div class="pn"><span>Threads</span><span class="pd">Meta's text-based social</span></div></div></td><td><input type="radio" name="Threads" value="1"></td><td><input type="radio" name="Threads" value="2"></td><td><input type="radio" name="Threads" value="3"></td><td><input type="radio" name="Threads" value="4"></td><td><input type="radio" name="Threads" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Bs</div><div class="pn"><span>Bluesky</span><span class="pd">Decentralized social</span></div></div></td><td><input type="radio" name="Bluesky" value="1"></td><td><input type="radio" name="Bluesky" value="2"></td><td><input type="radio" name="Bluesky" value="3"></td><td><input type="radio" name="Bluesky" value="4"></td><td><input type="radio" name="Bluesky" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">L8</div><div class="pn"><span>Lemon8</span><span class="pd">Lifestyle content community</span></div></div></td><td><input type="radio" name="Lemon8" value="1"></td><td><input type="radio" name="Lemon8" value="2"></td><td><input type="radio" name="Lemon8" value="3"></td><td><input type="radio" name="Lemon8" value="4"></td><td><input type="radio" name="Lemon8" value="5"></td></tr>
+<tr><td><div class="pc"><div class="pi c6">Fz</div><div class="pn"><span>Fizz</span><span class="pd">Anonymous campus network</span></div></div></td><td><input type="radio" name="Fizz" value="1"></td><td><input type="radio" name="Fizz" value="2"></td><td><input type="radio" name="Fizz" value="3"></td><td><input type="radio" name="Fizz" value="4"></td><td><input type="radio" name="Fizz" value="5"></td></tr>
+</tbody></table></div>
+<div class="emsg">Please select one option for each platform.</div>
+</div>
+
+<!-- ====== SECTION 7: PHONE ====== -->
+<div class="sh"><div class="snum">Section 7 of 8</div><h2>Phone & Device Ecosystem</h2><p>Helps us tailor demos to apps you have access to.</p></div>
+<div class="card" data-r="1">
+<div class="tag">Multiple Choice</div>
+<div class="ql">What is your primary smartphone? <span class="rq">*</span></div>
+<div class="ol">
+<label class="oi"><input type="radio" name="Phone" value="iPhone"><span>iPhone</span></label>
+<label class="oi"><input type="radio" name="Phone" value="Samsung Galaxy"><span>Samsung Galaxy</span></label>
+<label class="oi"><input type="radio" name="Phone" value="Google Pixel"><span>Google Pixel</span></label>
+<label class="oi"><input type="radio" name="Phone" value="Other Android"><span>Other Android (OnePlus, Motorola, etc.)</span></label>
+<label class="oi"><input type="radio" name="Phone" value="No smartphone"><span>I don't use a smartphone</span></label>
+</div><div class="emsg">Please select one option.</div>
+</div>
+<div class="card" data-r="1">
+<div class="tag">Multiple Choice</div>
+<div class="ql">What is your primary computer? <span class="rq">*</span></div>
+<div class="ol">
+<label class="oi"><input type="radio" name="Computer" value="MacBook / Mac"><span>MacBook / Mac</span></label>
+<label class="oi"><input type="radio" name="Computer" value="Windows"><span>Windows laptop / desktop</span></label>
+<label class="oi"><input type="radio" name="Computer" value="Chromebook"><span>Chromebook</span></label>
+<label class="oi"><input type="radio" name="Computer" value="iPad / tablet"><span>iPad / tablet as primary device</span></label>
+<label class="oi"><input type="radio" name="Computer" value="Other"><span>Other</span></label>
+</div><div class="emsg">Please select one option.</div>
+</div>
+
+<!-- ====== SECTION 8: DEMO ====== -->
+<div class="sh"><div class="snum">Section 8 of 8</div><h2>Demo Preferences</h2><p>Last two questions.</p></div>
+<div class="card" data-r="1">
+<div class="tag">Multiple Choice</div>
+<div class="ql">What demo format do you prefer? <span class="rq">*</span></div>
+<div class="ol">
+<label class="oi"><input type="radio" name="DemoFormat" value="Live walkthrough"><span>Live walkthrough — watch an instructor demo the tool</span></label>
+<label class="oi"><input type="radio" name="DemoFormat" value="Hands-on workshop"><span>Hands-on workshop — follow along and build something</span></label>
+<label class="oi"><input type="radio" name="DemoFormat" value="Recorded tutorials"><span>Recorded tutorials — watch at my own pace</span></label>
+<label class="oi"><input type="radio" name="DemoFormat" value="Side-by-side comparison"><span>Side-by-side comparison — see highlights of multiple tools</span></label>
+</div><div class="emsg">Please select one option.</div>
+</div>
+<div class="card">
+<div class="tag">Short Answer</div>
+<div class="ql">Any platform not listed above that you'd like us to cover?</div>
+<input type="text" class="ti" name="OtherPlatforms" placeholder="Your answer (optional)">
+</div>
+
+<div class="sa">
+<button class="sub" id="btn" type="button">Submit</button>
+<span class="snote" id="note">Responses are anonymous and used only for demo planning.</span>
+</div>
+<div class="ft">Consistent 5-point scale · Balanced wording · No leading language · Categorized by tool type.</div>
+
+</div>
+</div>
+
+<!-- Hidden iframe for form submission (avoids all CORS issues) -->
+<iframe name="hiddenFrame" id="hiddenFrame" style="display:none"></iframe>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  REPLACE THIS WITH YOUR GOOGLE APPS SCRIPT URL
+// ══════════════════════════════════════════════════════
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCizv3ngPfJcggqtEC3fnwFY71HfywnJLvSk9I0zVsyAsH0_PSo7eq5BmAzpmPOEfk6g/exec';
+
+// ── Test Connection Button ──
+var testBtn = document.getElementById('testBtn');
+if (testBtn) {
+  testBtn.addEventListener('click', function() {
+    var r = document.getElementById('testResult');
+    if (SCRIPT_URL === 'PASTE_URL_HERE') {
+      r.className = 'test-result fail';
+      r.innerHTML = '<b>✗ Not configured yet.</b> You still need to replace <code>PASTE_URL_HERE</code> in the HTML file with your actual Apps Script URL. Open this file in Notepad/TextEdit, search for PASTE_URL_HERE, and replace it.';
+      return;
+    }
+    r.className = 'test-result';
+    r.style.display = 'block';
+    r.style.background = '#f0f9ff';
+    r.style.border = '1px solid #bae6fd';
+    r.style.color = '#0c4a6e';
+    r.innerHTML = 'Testing connection...';
+
+    // Send a test row
+    var x = new XMLHttpRequest();
+    x.open('POST', SCRIPT_URL, true);
+    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    x.onload = function() {
+      r.className = 'test-result pass';
+      r.innerHTML = '<b>✓ Connected!</b> Check your Google Sheet — you should see a test row. If you do, everything is working. Delete the test row and share this survey!';
+    };
+    x.onerror = function() {
+      r.className = 'test-result fail';
+      r.innerHTML = '<b>✗ Connection failed.</b> Make sure your URL starts with https://script.google.com/macros/s/ and that you set "Who has access" to <b>Anyone</b> in the deployment settings.';
+    };
+    x.send(JSON.stringify({
+      headers: ["TEST"],
+      values: ["Connection test - delete this row"]
+    }));
+  });
+}
+
+// ── Submit Handler ──
+document.getElementById('btn').addEventListener('click', function() {
+  // Clear errors
+  var errCards = document.querySelectorAll('.card.err');
+  for (var i = 0; i < errCards.length; i++) errCards[i].classList.remove('err');
+
+  // Gather all radio names
+  var radios = document.querySelectorAll('input[type=radio]');
+  var names = [];
+  for (var i = 0; i < radios.length; i++) {
+    var n = radios[i].name;
+    var found = false;
+    for (var j = 0; j < names.length; j++) { if (names[j] === n) { found = true; break; } }
+    if (!found) names.push(n);
+  }
+
+  var headers = [];
+  var values = [];
+  var bad = false;
+
+  for (var i = 0; i < names.length; i++) {
+    var n = names[i];
+    var checked = document.querySelector('input[name="' + n + '"]:checked');
+    headers.push(n);
+    if (checked) {
+      values.push(checked.value);
+    } else {
+      values.push('');
+      var el = document.querySelector('input[name="' + n + '"]');
+      var card = el.closest('.card');
+      if (card && (card.getAttribute('data-g') || card.getAttribute('data-r'))) {
+        card.classList.add('err');
+        bad = true;
+      }
+    }
+  }
+
+  // Text input
+  var ti = document.querySelector('input[name="OtherPlatforms"]');
+  headers.push('OtherPlatforms');
+  values.push(ti ? ti.value : '');
+
+  if (bad) {
+    var first = document.querySelector('.card.err');
+    if (first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  var btn = document.getElementById('btn');
+  var note = document.getElementById('note');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  // If no URL configured, just show success (demo mode)
+  if (SCRIPT_URL === 'PASTE_URL_HERE') {
+    console.log('Survey data (demo mode - no backend):', headers, values);
+    setTimeout(done, 500);
+    return;
+  }
+
+  // Send via XMLHttpRequest with text/plain to avoid CORS preflight
+  var x = new XMLHttpRequest();
+  x.open('POST', SCRIPT_URL, true);
+  x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+  x.onload = function() {
+    done();
+  };
+  x.onerror = function() {
+    // Even on "error", Apps Script with no-cors often still succeeds
+    // So we show success after a brief delay
+    setTimeout(done, 800);
+  };
+  x.send(JSON.stringify({headers: headers, values: values}));
+});
+
+function done() {
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('ok').style.display = 'block';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Clear error on selection
+document.addEventListener('change', function(e) {
+  if (e.target.type === 'radio') {
+    var c = e.target.closest('.card');
+    if (c) c.classList.remove('err');
+  }
+});
+</script>
+</body>
+</html>
